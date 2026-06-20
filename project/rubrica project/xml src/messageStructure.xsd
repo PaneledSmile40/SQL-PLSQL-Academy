@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+    targetNamespace="http://www.example.com/messageStructure"
+    xmlns:util="http://www.example.com/utility"
+    elementFormDefault="qualified">
+
+
+    <xs:import namespace="http://www.example.com/utility"
+        schemaLocation="utility.xsd" />
+
+    <xs:complexType name="headerMessageType">
+        <xs:sequence>
+            <xs:element name="result">
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:enumeration value="OK" />
+                        <xs:enumeration value="KO" />
+                        <xs:enumeration value="ERROR" />
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="messageType" type="util:nonEmptyString" />
+            <!-- controllo formato data dopo -->
+            <xs:element name="tsRequest" type="xs:dateTime" />
+            <xs:element name="tsResponse" type="xs:dateTime" />
+            <xs:element name="idBusiness" type="util:requiredInteger" />
+            <xs:element name="userRequest" type="util:nonEmptyString" />
+            <xs:element name="reqParams">
+                <xs:complexType>
+                    <xs:sequence>
+                        <!-- 
+                        attributi dinamici ?
+                        <xs:element name="param" maxOccurs="unbounded">
+                            <xs:complexType>
+                                <xs:anyAttribute processContents="skip" use="required"/>
+                            </xs:complexType>
+                        </xs:element>
+                        <param userId="123" productId="456" sessionToken="abc" /> ?
+                        -->
+
+                        <!-- almeno un parametro richiesto ? -->
+                        <xs:element name="param" maxOccurs="unbounded">
+                            <xs:complexType>
+                                <xs:attribute name="key" type="util:nonEmptyString" use="required" />
+                                <xs:attribute name="value" type="util:nonEmptyString" use="required" />
+                            </xs:complexType>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="errorMessage">
+        <xs:sequence>
+            <xs:element name="errorCode">
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:enumeration value="NOT_FOUND" />
+                        <xs:enumeration value="GENERIC_ERROR" />
+                        <xs:enumeration value="UNAUTHORIZED" />
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="errorDescription" type="util:nonEmptyString" />
+            <xs:element name="errorDetails">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element name="detail" type="util:nonEmptyString" maxOccurs="unbounded" />
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+
+</xs:schema>
+
+<!-- schema della struttura del messaggio;
+ contiene header comune a tutti i messaggi
+ e la struttura dell'eventuale messaggio di errore -->

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+    targetNamespace="http://www.example.com/rubrica"
+    xmlns:rub="http://www.example.com/rubrica"
+    xmlns:cont="http://www.example.com/contatto"
+    xmlns:util="http://www.example.com/utility"
+    elementFormDefault="qualified">
+
+    <xs:import namespace="http://www.example.com/contatto"
+        schemaLocation="contatto.xsd" />
+    <xs:import namespace="http://www.example.com/utility"
+        schemaLocation="utility.xsd" />
+
+
+    <xs:complexType name="rubricaType">
+        <xs:sequence>
+            <xs:element name="dataUltimaModifica" type="xs:dateTime" />
+            <xs:element name="contatti">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element name="contatto" maxOccurs="unbounded" type="cont:contattoType" />
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="gruppi">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element name="gruppo" maxOccurs="unbounded" type="rub:gruppoType" />
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="gruppoType">
+        <xs:sequence>
+            <xs:element name="nomeGruppo" type="util:nonEmptyString" />
+            <xs:element name="lista">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element name="idContatto" type="util:requiredInteger"
+                            maxOccurs="unbounded"
+                            minOccurs="0" />
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+
+</xs:schema>
+
+
+<!-- schema rubrica;
+ la rubrica viene strutturata in:
+ data ultima modifica, contatti e gruppi;
+ i gruppi contengono una lista 
+ con riferimento a idContatto
+ per la consistenza dei dati
+ (non si vuole lasciare che 
+ i gruppi contengano id diversi da
+ quelli presenti in rubrica)
+  -->

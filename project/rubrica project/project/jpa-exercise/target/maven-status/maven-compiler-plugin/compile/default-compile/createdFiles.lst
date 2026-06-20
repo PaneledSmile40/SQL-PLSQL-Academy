@@ -1,0 +1,8 @@
+it\converger\academy\rubrica\model\Contatto.class
+it\converger\academy\rubrica\dao\ContattoDao.class
+it\converger\academy\rubrica\dao\GruppoDao.class
+it\converger\academy\rubrica\dao\RubricaDao.class
+it\converger\academy\rubrica\Main.class
+it\converger\academy\rubrica\model\Gruppo.class
+it\converger\academy\rubrica\model\Rubrica.class
+it\converger\academy\rubrica\dao\JpaUtil.class

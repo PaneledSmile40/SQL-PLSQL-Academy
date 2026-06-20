@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<getRubricaMessage xmlns="http://www.example.com/getRubricaMessage"
+    xmlns:stctr="http://www.example.com/messageStructure"
+    xmlns:rub="http://www.example.com/rubrica"
+    xmlns:cont="http://www.example.com/contatto">
+
+    <header>
+        <stctr:result>OK</stctr:result>
+        <stctr:messageType>GET_RUBRICA_MOCK</stctr:messageType>
+        <stctr:tsRequest>2026-03-16T14:30:00.000+01:00</stctr:tsRequest>
+        <stctr:tsResponse>2026-03-16T14:30:01.500+01:00</stctr:tsResponse>
+        <stctr:idBusiness>42</stctr:idBusiness>
+        <stctr:userRequest>pippo@pluto.com</stctr:userRequest>
+        <stctr:reqParams>
+        </stctr:reqParams>
+    </header>
+
+    <body>
+        <businessData>
+            <rub:dataUltimaModifica>2026-03-16T12:00:00.000+01:00</rub:dataUltimaModifica>
+
+            <rub:contatti>
+                <rub:contatto>
+                    <cont:idContatto>1</cont:idContatto>
+                    <cont:nome>Mario Rossi</cont:nome>
+                    <cont:numeroFisso>06-12345678</cont:numeroFisso>
+                    <cont:numeroCell>333-9876543</cont:numeroCell>
+                    <cont:email>mario.rossi@email.it</cont:email>
+                </rub:contatto>
+
+                <rub:contatto>
+                    <cont:idContatto>2</cont:idContatto>
+                    <cont:nome>Pinco Pallino</cont:nome>
+                    <cont:numeroFisso>02-87654321</cont:numeroFisso>
+                    <cont:numeroCell>349-1234567</cont:numeroCell>
+                    <cont:email>pinco@example.org</cont:email>
+                </rub:contatto>
+
+                <rub:contatto>
+                    <cont:idContatto>3</cont:idContatto>
+                    <cont:nome>Paperino Paperone</cont:nome>
+                    <cont:numeroFisso>011-5555555</cont:numeroFisso>
+                    <cont:numeroCell>320-7777777</cont:numeroCell>
+                    <cont:email>paperino@paperopoli.com</cont:email>
+                </rub:contatto>
+            </rub:contatti>
+
+            <rub:gruppi>
+                <rub:gruppo>
+                    <rub:idGruppo>1</rub:idGruppo>
+                    <rub:nomeGruppo>Amici Stupidi</rub:nomeGruppo>
+                    <rub:descrizione>Gruppo di amici molto molto stupidi per test</rub:descrizione>
+                </rub:gruppo>
+
+                <rub:gruppo>
+                    <rub:idGruppo>2</rub:idGruppo>
+                    <rub:nomeGruppo>Lavoro Academy</rub:nomeGruppo>
+                    <rub:descrizione>Colleghi della Converger Academy</rub:descrizione>
+                </rub:gruppo>
+            </rub:gruppi>
+        </businessData>
+    </body>
+
+</getRubricaMessage>
